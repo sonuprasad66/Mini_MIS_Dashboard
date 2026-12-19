@@ -3,6 +3,71 @@
 Reads SAP invoices, Tally vouchers and a bank statement, stores them in SQLite, links invoice -> voucher -> bank line,
 flags exceptions, computes monthly MIS figures and shows them on a small dashboard.
 
+## Installation
+
+### 1. Requirements
+
+* **Node.js 20 or newer** and **npm** (comes with Node). Check with `node -v` and `npm -v`.
+  Install from https://nodejs.org if missing (Linux/macOS: or use `nvm install 20`).
+* **Git**, only to clone the repository.
+* Linux, macOS or Windows. No database server is needed: SQLite runs inside the app (`better-sqlite3`).
+* Internet access on the first run only, to download the npm packages. The dashboard chart library is bundled in `public/vendor`, so the dashboard works offline.
+
+### 2. Clone the repository and go into the folder
+
+```bash
+git clone <repository-url>
+cd <repository-folder>
+```
+
+Replace `<repository-url>` with the URL of this repository and `<repository-folder>` with the folder name git creates
+(the repository name). All commands below are run from inside this folder.
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+This installs `better-sqlite3`, `csv-parse`, `commander`, `express` and `chart.js` into `node_modules/`.
+You can skip this step: the `run` script runs `npm install` by itself the first time if `node_modules/` is missing.
+
+If `better-sqlite3` fails to install, it could not download a ready-made binary for your system and is compiling it instead. Install build tools and retry:
+
+* Ubuntu/Debian: `sudo apt install build-essential python3`
+* macOS: `xcode-select --install`
+* Windows: install "Desktop development with C++" from Visual Studio Build Tools, or use Node 20 LTS, which normally downloads a prebuilt binary
+
+### 4. Environment setup
+
+* **No environment variables, API keys or `.env` file are needed.**
+* No config file to edit. Input and output paths are passed on the command line; tunable numbers (date windows, tolerances, TDS rates) are in `src/config.js`.
+* On Linux/macOS make the launcher executable if needed: `chmod +x run`.
+* Prepare an **input folder** (anywhere on your machine) containing `sap_invoices.csv`, `tally_vouchers.csv` and `bank_statement.csv`
+  (optional: `opening_balances.json`). The data files are not part of the repository.
+* The **output folder** is created automatically if it does not exist.
+
+### 5. Check the installation
+
+```bash
+npm test
+./run --input <input-folder> --output <output-folder>
+```
+
+`npm test` runs the unit tests (the end-to-end test is skipped when the data folder is not found next to the project; set `MIS_DATA=<input-folder>` to run it).
+The second command should print five steps (`[1/5]` to `[5/5]`) and create `matches.csv`, `exceptions.csv` and `mis_summary.json` in the output folder.
+On Windows use `run.cmd` instead of `./run`. See the next section for all options, including the dashboard (`--serve`).
+
+### Quick start (all steps in one place)
+
+```bash
+git clone <repository-url> && cd <repository-folder>
+npm install
+./run --input /path/to/input --output /path/to/output --serve
+# open http://localhost:3000
+```
+
+
 ## Run
 
 Needs Node.js 20+. The `run` script installs dependencies on first use.
