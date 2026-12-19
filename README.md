@@ -16,8 +16,8 @@ flags exceptions, computes monthly MIS figures and shows them on a small dashboa
 ### 2. Clone the repository and go into the folder
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone <https://github.com/sonuprasad66/Mini_MIS_Dashboard.git>
+cd <Mini_MIS_Dashboard>
 ```
 
 Replace `<repository-url>` with the URL of this repository and `<repository-folder>` with the folder name git creates
