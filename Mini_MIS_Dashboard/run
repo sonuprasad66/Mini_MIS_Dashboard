@@ -1,0 +1,5 @@
+#!/bin/sh
+# One-command entry point: installs dependencies only if missing, then runs the CLI.
+APP_DIR="$(cd "$(dirname "$0")" && pwd)"
+[ -d "$APP_DIR/node_modules" ] || (cd "$APP_DIR" && npm install --no-audit --no-fund >&2)
+exec node "$APP_DIR/src/cli.js" "$@"
